@@ -127,6 +127,12 @@ plot_leaders <- function(leaders, title, as_of, period_breaks = c(1799L, 1899L))
     )
   )
   plot_data$term_label <- paste0(plot_data$name, " (", plot_data$start_year, ")")
+  repeated <- duplicated(plot_data$term_label) | duplicated(plot_data$term_label, fromLast = TRUE)
+  if (any(repeated)) {
+    plot_data$term_label[repeated] <- paste0(
+      plot_data$term_label[repeated], " #", plot_data$term_id[repeated]
+    )
+  }
   plot_data$term_label <- factor(
     plot_data$term_label,
     levels = rev(plot_data$term_label)
