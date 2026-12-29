@@ -51,6 +51,14 @@ broken <- us_presidents
 broken$military_experience[1] <- 2L
 stopifnot(inherits(try(validate_leaders(broken, as_of), silent = TRUE), "try-error"))
 
+same_year <- us_presidents[c(1, 2, 1), ]
+same_year$term_id <- 1:3
+same_year$start_year <- rep(1800L, 3)
+same_year$end_year <- c(1800L, 1800L, NA_integer_)
+validate_leaders(same_year, as_of)
+returns <- plot_leaders(same_year, "Same-year return", as_of)
+stopifnot(length(unique(ggplot2::ggplot_build(returns)$data[[1]]$y)) == 3L)
+
 for (leaders in list(us_presidents, uk_prime_ministers)) {
   plot <- plot_leaders(leaders, "Test roster", as_of)
   points <- ggplot2::ggplot_build(plot)$data[[1]]
